@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mixed finite element simulation of flexible rods in multibody systems</title>
+  <meta name="description" content="M. Herrmann — Lunch colloquium, Eindhoven, 12 November 2026">
+  <style>
+    :root {
+      --bg: #f7f7f5;
+      --surface: #ffffff;
+      --text: #1d1f24;
+      --muted: #5c606b;
+      --border: #e2e2de;
+      --accent: #c8102e; /* TU/e red */
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #16171b;
+        --surface: #1f2126;
+        --text: #ecedf0;
+        --muted: #a3a7b1;
+        --border: #30333a;
+        --accent: #ff5a6e;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 56px 16px 64px;
+    }
+    header {
+      border-left: 4px solid var(--accent);
+      padding-left: 20px;
+      margin-bottom: 48px;
+    }
+    h1 {
+      font-size: clamp(1.75rem, 4vw, 2.6rem);
+      line-height: 1.15;
+      margin: 0 0 16px;
+      letter-spacing: -0.01em;
+    }
+    .authors { font-weight: 600; margin: 0; }
+    .affiliation, .venue { color: var(--muted); margin: 0; }
+    .venue { margin-top: 12px; }
+    .venue em { color: var(--text); font-style: italic; }
+    section { margin-bottom: 48px; }
+    h2 {
+      font-size: 1.25rem;
+      margin: 0 0 20px;
+    }
+    .grid {
+      display: grid;
+      gap: 20px;
+      align-items: start;
+    }
+    .cols-2 { grid-template-columns: repeat(2, 1fr); }
+    .cols-4 { grid-template-columns: repeat(4, 1fr); }
+    /* Wilberforce: portrait dynamics (9:16) next to four portrait modes (16:27), equal heights */
+    .wilberforce { grid-template-columns: 0.5625fr repeat(4, 0.5926fr); }
+    figure {
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    figure video {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #4f5468;
+    }
+    figcaption {
+      padding: 12px 16px;
+      text-align: center;
+    }
+    footer {
+      margin-top: 56px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer a { color: inherit; }
+    @media (max-width: 760px) {
+      main { padding-top: 32px; }
+      .grid { gap: 8px; }
+      .cols-4 { grid-template-columns: repeat(2, 1fr); }
+      .cols-2 { grid-template-columns: 1fr; }
+      .wilberforce { grid-template-columns: repeat(2, 1fr); }
+      .wilberforce figure:first-child { grid-column: 1 / -1; width: 60%; justify-self: center; }
+      figure { border-radius: 6px; }
+      figcaption { padding: 6px 2px; font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="venue" style="margin: 0 0 8px;">Supplementary material</p>
+      <h1>Mixed finite element simulation of flexible rods in multibody systems</h1>
+      <p class="authors">M. Herrmann</p>
+      <p class="affiliation">Eindhoven University of Technology</p>
+      <p class="venue"><em>Lunch colloquium</em><br>Eindhoven, 12 November 2026</p>
+    </header>
+
+    <section>
+      <h2>Helix – Newton iterates: displacement-based</h2>
+      <div class="grid cols-4">
+        <figure>
+          <video src="../videos/rods_2026_Nov/ls001_without_mixed.mp4" width="1920" height="1080" autoplay muted loop playsinline></video>
+          <figcaption>1 load step</figcaption>
+        </figure>
+        <figure>
+          <video src="../videos/rods_2026_Nov/ls004_without_mixed.mp4" width="1920" height="1080" autoplay muted loop playsinline></video>
+          <figcaption>4 load steps</figcaption>
+        </figure>
+        <figure>
+          <video src="../videos/rods_2026_Nov/ls010_without_mixed.mp4" width="1920" height="1080" autoplay muted loop playsinline></video>
+          <figcaption>10 load steps</figcaption>
+        </figure>
+        <figure>
+          <video src="../videos/rods_2026_Nov/ls100_without_mixed.mp4" width="1920" height="1080" autoplay muted loop playsinline></video>
+          <figcaption>100 load steps</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>Helix – Newton iterates: mixed</h2>
+      <div class="grid cols-4">
+        <figure>
+          <video src="../videos/rods_2026_Nov/ls001_with_mixed.mp4" width="1920" height="1080" autoplay muted loop playsinline></video>
+          <figcaption>1 load step</figcaption>
+        </figure>
+        <figure>
+          <video src="../videos/rods_2026_Nov/ls004_with_mixed.mp4" width="1920" height="1080" autoplay muted loop playsinline></video>
+          <figcaption>4 load steps</figcaption>
+        </figure>
+        <figure>
+          <video src="../videos/rods_2026_Nov/ls010_with_mixed.mp4" width="1920" height="1080" autoplay muted loop playsinline></video>
+          <figcaption>10 load steps</figcaption>
+        </figure>
+        <figure>
+          <video src="../videos/rods_2026_Nov/ls100_with_mixed.mp4" width="1920" height="1080" autoplay muted loop playsinline></video>
+          <figcaption>100 load steps</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>Wilberforce pendulum</h2>
+      <div class="grid wilberforce">
+        <figure>
+          <video src="../videos/rods_2026_Nov/Wilberforce.mp4" width="1080" height="1920" autoplay muted loop playsinline></video>
+          <figcaption>Dynamics</figcaption>
+        </figure>
+        <figure>
+          <video src="../videos/rods_2026_Nov/eigenmode_1_f0.838Hz.mp4" width="640" height="1080" autoplay muted loop playsinline></video>
+          <figcaption>f = 0.838 Hz</figcaption>
+        </figure>
+        <figure>
+          <video src="../videos/rods_2026_Nov/eigenmode_4_f1.314Hz.mp4" width="640" height="1080" autoplay muted loop playsinline></video>
+          <figcaption>f = 1.314 Hz</figcaption>
+        </figure>
+        <figure>
+          <video src="../videos/rods_2026_Nov/eigenmode_5_f5.644Hz.mp4" width="640" height="1080" autoplay muted loop playsinline></video>
+          <figcaption>f = 5.644 Hz</figcaption>
+        </figure>
+        <figure>
+          <video src="../videos/rods_2026_Nov/eigenmode_7_f18.050Hz.mp4" width="640" height="1080" autoplay muted loop playsinline></video>
+          <figcaption>f = 18.050 Hz</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>Motion stage</h2>
+      <div class="grid cols-2">
+        <figure>
+          <video src="../videos/rods_2026_Nov/Waferstage.mp4" width="1920" height="1080" autoplay muted loop playsinline></video>
+          <figcaption>Wafer stage</figcaption>
+        </figure>
+        <figure>
+          <video src="../videos/rods_2026_Nov/Waferstage_closeUp.mp4" width="1920" height="1080" autoplay muted loop playsinline></video>
+          <figcaption>Wafer stage, close-up</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>Dynamic examples with contacts</h2>
+      <div class="grid cols-2">
+        <figure>
+          <video src="../videos/rods_2026_Nov/jumping.mp4" width="1920" height="1080" autoplay muted loop playsinline></video>
+          <figcaption>Jumper</figcaption>
+        </figure>
+        <figure>
+          <video src="../videos/rods_2026_Nov/jumping_forward.mp4" width="1920" height="1080" autoplay muted loop playsinline></video>
+          <figcaption>Jumper, forward</figcaption>
+        </figure>
+        <figure>
+          <video src="../videos/rods_2026_Nov/Ropeway_toy.mp4" width="1920" height="1080" autoplay muted loop playsinline></video>
+          <figcaption>Ropeway</figcaption>
+        </figure>
+        <figure>
+          <video src="../videos/rods_2026_Nov/twisted_cable.mp4" width="1920" height="1080" autoplay muted loop playsinline></video>
+          <figcaption>Twisted cable</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <footer>
+      <a href="../">&larr; Supplementary material</a>
+    </footer>
+  </main>
+</body>
+</html>
