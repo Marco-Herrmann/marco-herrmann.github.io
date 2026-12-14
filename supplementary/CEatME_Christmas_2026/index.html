@@ -93,6 +93,12 @@
       padding: 12px 16px;
       text-align: center;
     }
+    .cols-2 { grid-template-columns: repeat(2, 1fr); }
+    figure.plot {
+      max-width: 640px;
+      margin: 0 auto 20px;
+    }
+    figure.plot img { aspect-ratio: auto; background: #fff; }
     footer {
       margin-top: 56px;
       color: var(--muted);
@@ -102,7 +108,7 @@
     @media (max-width: 760px) {
       main { padding-top: 32px; }
       .grid { gap: 8px; }
-      .forward { grid-template-columns: 1fr; }
+      .forward, .cols-2 { grid-template-columns: 1fr; }
       .forward figure:first-child { width: 60%; justify-self: center; }
       figure { border-radius: 6px; }
       figcaption { padding: 6px 2px; font-size: 0.8rem; }
@@ -192,6 +198,24 @@
         <figure>
           <a href="../videos/cable_vis_2026_Sept/AM_5_3.gif"><img src="../videos/cable_vis_2026_Sept/AM_5_3.gif" alt="Animated eigenmode 3 of cable assembly Design C" width="960" height="540"></a>
           <figcaption>\(f = 1.99\,f_0\)</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>Bicycle</h2>
+      <figure class="plot">
+        <a href="../videos/bicycle_2026_Dec/bicycle_eigenvalues.png"><img src="../videos/bicycle_2026_Dec/bicycle_eigenvalues.png" alt="Eigenvalues of the linearized bicycle over forward speed, cardillo compared with the benchmark" width="1193" height="908"></a>
+        <figcaption>Eigenvalues over forward speed \(v\)</figcaption>
+      </figure>
+      <div class="grid cols-2">
+        <figure>
+          <video src="../videos/bicycle_2026_Dec/bicycle_v3_weave_rear.mp4" width="1920" height="1080" autoplay muted loop playsinline></video>
+          <figcaption>\(v = 3\,\mathrm{m/s}\): unstable weave</figcaption>
+        </figure>
+        <figure>
+          <video src="../videos/bicycle_2026_Dec/bicycle_v5_stable_rear.mp4" width="1920" height="1080" autoplay muted loop playsinline></video>
+          <figcaption>\(v = 5\,\mathrm{m/s}\): self-stable</figcaption>
         </figure>
       </div>
     </section>
